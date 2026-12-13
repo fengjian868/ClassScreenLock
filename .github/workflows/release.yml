@@ -46,10 +46,11 @@ jobs:
       - name: Resolve version from tag
         id: version
         run: |
-          $tag = "${GITHUB_REF_NAME}"
-          $tag = $tag -replace '^[vV]', ''
-          Write-Host "Resolved version: $tag"
-          echo "version=$tag" >> "$env:GITHUB_OUTPUT"
+          # PowerShell 环境变量用 $env:，不要用 Bash 的 $VAR 写法
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag -replace '^[vV]', ''
+          Write-Host "Resolved tag=$tag -> version=$version"
+          Add-Content -Path "$env:GITHUB_OUTPUT" -Value "version=$version"
 
       # ---------------------------------------------------------------
       # 2. 安装 .NET 9 SDK
@@ -126,8 +127,8 @@ jobs:
           }
 
           try {
-            # 先拿原作者 latest release 的 zip，解压出 Uninstaller
             $releaseZip = "upstream-release.zip"
+            $extractDir = "upstream-extract"
             $latest = Invoke-RestMethod -Uri "https://api.github.com/repos/${{ env.REPO_OWNER_ORIGINAL }}/releases/latest"
             $asset = $latest.assets | Where-Object { $_.name -like "ClassScreenLock-*.zip" } | Select-Object -First 1
             if (-not $asset) { throw "No zip asset found in upstream latest release" }
@@ -135,18 +136,18 @@ jobs:
             Write-Host "Downloading $($asset.name) ..."
             Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $releaseZip
 
-            # 只解压我们要的文件
-            Add-Type -AssemblyName System.IO.Compression.FileSystem
-            $zip = [System.IO.Compression.ZipFile]::OpenRead("$releaseZip")
-            $entry = $zip.Entries | Where-Object { $_.FullName -eq "CSL.Uninstaller.exe" } | Select-Object -First 1
-            if ($entry) {
-              Write-Host "Extracting CSL.Uninstaller.exe from upstream zip"
-              $entry.ExtractToFile($dst, $true)
+            Expand-Archive -Path $releaseZip -DestinationPath $extractDir -Force
+
+            $srcFile = Get-ChildItem -Path $extractDir -Filter "CSL.Uninstaller.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($srcFile) {
+              Write-Host "Extracted CSL.Uninstaller.exe -> $dst"
+              Copy-Item $srcFile.FullName -Destination $dst -Force
             } else {
               Write-Warning "CSL.Uninstaller.exe not found in upstream zip"
             }
-            $zip.Dispose()
-            Remove-Item $releaseZip -Force
+
+            Remove-Item $releaseZip -Force -ErrorAction SilentlyContinue
+            Remove-Item $extractDir -Recurse -Force -ErrorAction SilentlyContinue
           } catch {
             Write-Warning "Failed to fetch CSL.Uninstaller.exe: $($_.Exception.Message)"
             Write-Host "Continuing without Uninstaller ..."
