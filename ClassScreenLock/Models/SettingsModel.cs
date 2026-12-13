@@ -61,4 +61,10 @@ public class SettingsModel
     /// </summary>
     [JsonPropertyName("quickActions")]
     public System.Collections.Generic.List<QuickAction> QuickActions { get; set; } = new();
+
+    /// <summary>
+    /// 启动时是否隐藏主界面，只驻留系统托盘。托盘双击图标可随时唤起主界面。
+    /// </summary>
+    [JsonPropertyName("hideMainWindowOnStartup")]
+    public bool HideMainWindowOnStartup { get; set; } = false;
 }

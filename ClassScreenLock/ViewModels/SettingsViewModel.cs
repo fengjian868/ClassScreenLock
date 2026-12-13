@@ -44,6 +44,9 @@ public partial class SettingsViewModel : ViewModelBase
     private bool _notificationSound = true;
 
     [ObservableProperty]
+    private bool _hideMainWindowOnStartup = false;
+
+    [ObservableProperty]
     private int _weeklyCycleCount = 4;
 
     [ObservableProperty]
@@ -109,6 +112,7 @@ public partial class SettingsViewModel : ViewModelBase
         ShowNotifications = Settings.ShowNotifications;
         NotificationDurationSeconds = Settings.NotificationDurationMs > 0 ? Settings.NotificationDurationMs / 1000.0 : 3;
         NotificationSound = Settings.NotificationSound;
+        HideMainWindowOnStartup = Settings.HideMainWindowOnStartup;
         Language = Settings.Language;
         UseSystemAccentColor = Settings.UseSystemAccentColor;
         CustomAccentColor = Settings.AccentColor; // 初始化为当前强调色
@@ -308,6 +312,12 @@ public partial class SettingsViewModel : ViewModelBase
         UpdateSetting(s => s.NotificationSound = value);
     }
 
+    partial void OnHideMainWindowOnStartupChanged(bool value)
+    {
+        if (_suppressSettingSideEffects) return;
+        UpdateSetting(s => s.HideMainWindowOnStartup = value);
+    }
+
     partial void OnWeeklyCycleCountChanged(int value)
     {
         if (_suppressSettingSideEffects) return;
@@ -454,6 +464,7 @@ public partial class SettingsViewModel : ViewModelBase
             ShowNotifications = defaultSettings.ShowNotifications;
             NotificationDurationSeconds = defaultSettings.NotificationDurationMs / 1000.0;
             NotificationSound = defaultSettings.NotificationSound;
+            HideMainWindowOnStartup = defaultSettings.HideMainWindowOnStartup;
             Language = defaultSettings.Language;
         }
         finally

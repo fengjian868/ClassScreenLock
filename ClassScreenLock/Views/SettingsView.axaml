@@ -263,6 +263,24 @@
                     </StackPanel>
                 </Border>
                 
+                <!-- 启动设置 -->
+                <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                        CornerRadius="8" Padding="24">
+                    <StackPanel Spacing="16">
+                        <TextBlock Text="{DynamicResource Settings_Startup_Title}" Classes="h3"/>
+
+                        <!-- 启动时隐藏主界面 -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,24,0">
+                                <TextBlock Text="{DynamicResource Settings_HideMainWindowOnStartup}" Classes="subtitle"/>
+                                <TextBlock Text="{DynamicResource Settings_HideMainWindowOnStartup_Description}" Classes="caption" Opacity="0.7"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="{Binding HideMainWindowOnStartup}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
                 <!-- 语言设置 -->
                 <Border Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
                         CornerRadius="8" Padding="24">

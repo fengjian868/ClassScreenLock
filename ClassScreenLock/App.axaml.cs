@@ -382,8 +382,10 @@ public partial class App : Application
 
     private bool CheckMinimizedMode(IClassicDesktopStyleApplicationLifetime desktop)
     {
-        var isMinimized = desktop.Args?.Any(a => string.Equals(a, "--minimized", StringComparison.OrdinalIgnoreCase)) ?? false;
-        LogService.Instance.Log("Info", "Startup", "App", $"应用启动，isMinimized = {isMinimized}, Args = {string.Join(", ", desktop.Args ?? Array.Empty<string>())}");
+        var fromArgs = desktop.Args?.Any(a => string.Equals(a, "--minimized", StringComparison.OrdinalIgnoreCase)) ?? false;
+        var fromSettings = SettingsService.General.HideMainWindowOnStartup;
+        var isMinimized = fromArgs || fromSettings;
+        LogService.Instance.Log("Info", "Startup", "App", $"应用启动，isMinimized = {isMinimized} (args={fromArgs}, settings={fromSettings}), Args = {string.Join(", ", desktop.Args ?? Array.Empty<string>())}");
         return isMinimized;
     }
 

@@ -32,6 +32,9 @@
     <x:String x:Key="Settings_ShowNotifications">Show Notifications</x:String>
     <x:String x:Key="Settings_Notification_Title">Notifications</x:String>
     <x:String x:Key="Settings_Language_Title">Language Settings</x:String>
+    <x:String x:Key="Settings_Startup_Title">Startup Settings</x:String>
+    <x:String x:Key="Settings_HideMainWindowOnStartup">Hide main window on startup</x:String>
+    <x:String x:Key="Settings_HideMainWindowOnStartup_Description">Stay in system tray only after launch. Double-click the tray icon to open the main window anytime.</x:String>
     <x:String x:Key="Settings_InterfaceLanguage">Interface Language</x:String>
     <x:String x:Key="Settings_InterfaceLanguage_Description">Select the display language for the application</x:String>
     <x:String x:Key="Settings_ResetToDefaults">Reset to Default</x:String>

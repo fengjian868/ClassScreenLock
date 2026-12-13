@@ -32,6 +32,9 @@
     <x:String x:Key="Settings_ShowNotifications">显示通知</x:String>
     <x:String x:Key="Settings_Notification_Title">通知设置</x:String>
     <x:String x:Key="Settings_Language_Title">语言设置</x:String>
+    <x:String x:Key="Settings_Startup_Title">启动设置</x:String>
+    <x:String x:Key="Settings_HideMainWindowOnStartup">启动时隐藏主界面</x:String>
+    <x:String x:Key="Settings_HideMainWindowOnStartup_Description">启动后仅驻留系统托盘，双击托盘图标可随时打开主界面</x:String>
     <x:String x:Key="Settings_InterfaceLanguage">界面语言</x:String>
     <x:String x:Key="Settings_InterfaceLanguage_Description">选择应用的显示语言</x:String>
     <x:String x:Key="Settings_ResetToDefaults">恢复默认</x:String>
