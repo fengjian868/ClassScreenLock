@@ -72,16 +72,26 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed" }
 
       # ---------------------------------------------------------------
-      # 4. Publish —— 所有子项目的 single-file 输出都会指向主项目的 publish 目录
+      # 4. Publish —— 分别发布主项目 + 3 个子项目（它们各自输出到主项目的 publish 目录）
       # ---------------------------------------------------------------
-      - name: Publish ClassScreenLock (single-file)
+      - name: Publish ClassScreenLock + sub-projects (single-file)
         run: |
-          dotnet publish "${{ env.MAIN_PROJECT }}" `
-            -c "${{ env.CONFIGURATION }}" `
-            -r "${{ env.RUNTIME }}" `
-            --self-contained false `
-            /p:AvaloniaTelemetryOptOut=true
-          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
+          $projects = @(
+            "ClassScreenLock/ClassScreenLock.csproj",
+            "Watchdog/WatchdogProcess.csproj",
+            "WatchdogService/WatchdogService.csproj",
+            "IfeoRedirector/IfeoRedirector.csproj"
+          )
+
+          foreach ($proj in $projects) {
+            Write-Host "---- Publishing $proj ----"
+            dotnet publish $proj `
+              -c "${{ env.CONFIGURATION }}" `
+              -r "${{ env.RUNTIME }}" `
+              --self-contained false `
+              /p:AvaloniaTelemetryOptOut=true
+            if ($LASTEXITCODE -ne 0) { throw "dotnet publish FAILED: $proj" }
+          }
 
       # ---------------------------------------------------------------
       # 5. 定位 publish 目录并验证核心产物
